@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PelúciaPay | Resultado do pagamento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="marca">Pelúcia<span>Pay</span></div>
+    <span class="sandbox">Ambiente de testes</span>
+</header>
+
+<main class="container">
+
+    <section class="card resultado">
+
+        <div id="icone" class="ilustracao">⏳</div>
+
+        <h1 id="titulo">Verificando pagamento...</h1>
+
+        <p id="mensagem" role="status" aria-live="polite">
+            Aguarde enquanto consultamos sua transação.
+        </p>
+
+        <h2 id="valor"></h2>
+
+        <button id="btnConsultar" hidden>
+            Consultar novamente
+        </button>
+
+        <a href="/" class="botao">
+            Voltar ao início
+        </a>
+
+    </section>
+
+    <div class="aviso">
+        Ambiente demonstrativo.
+        Nenhum pagamento real foi realizado.
+    </div>
+
+</main>
+
+<footer>
+    PelúciaPay | Tecnologia e segurança
+</footer>
+
+<script>
+    const parametros = new URLSearchParams(window.location.search);
+    const idSessao = parametros.get("session_id");
+
+    const titulo = document.getElementById("titulo");
+    const mensagem = document.getElementById("mensagem");
+    const icone = document.getElementById("icone");
+    const valor = document.getElementById("valor");
+    const botao = document.getElementById("btnConsultar");
+
+    async function consultarPagamento() {
+
+        botao.disabled = true;
+
+        try {
+
+            if (!idSessao || !idSessao.startsWith("cs_test_")) {
+                throw new Error("Sessão de pagamento inválida.");
+            }
+
+            const resposta = await fetch(
+                "/api/pagamentos/sessao/" +
+                encodeURIComponent(idSessao)
+            );
+
+            const pagamento = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    pagamento.mensagem ||
+                    "Não foi possível consultar o pagamento."
+                );
+            }
+
+            valor.textContent = Number(pagamento.valor)
+                .toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                });
+
+            if (pagamento.status === "APROVADO") {
+
+                icone.textContent = "✅";
+                titulo.textContent = "Pagamento aprovado!";
+                mensagem.textContent =
+                    "Sua reserva foi confirmada com sucesso.";
+                mensagem.className = "sucesso";
+                botao.hidden = true;
+
+            } else if (pagamento.status === "EXPIRADO") {
+
+                icone.textContent = "⌛";
+                titulo.textContent = "Pagamento expirado";
+                mensagem.textContent =
+                    "Inicie uma nova reserva para continuar.";
+                mensagem.className = "erro";
+                botao.hidden = true;
+
+            } else {
+
+                icone.textContent = "⏳";
+                titulo.textContent = "Pagamento pendente";
+                mensagem.textContent =
+                    "Aguardando a confirmação do pagamento.";
+                mensagem.className = "";
+                botao.hidden = false;
+            }
+
+        } catch (erro) {
+
+            icone.textContent = "⚠️";
+            titulo.textContent = "Não foi possível confirmar";
+            mensagem.textContent = erro.message;
+            mensagem.className = "erro";
+            botao.hidden = false;
+
+        } finally {
+
+            botao.disabled = false;
+        }
+    }
+
+    botao.addEventListener("click", consultarPagamento);
+
+    consultarPagamento();
+</script>
+
+</body>
+</html>

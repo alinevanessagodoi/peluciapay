@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PelúciaPay | Reserva de Eventos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="marca">Pelúcia<span>Pay</span></div>
+    <span class="sandbox">Ambiente de testes</span>
+</header>
+
+<main class="container">
+
+    <section class="apresentacao">
+        <h1>Sua diversão começa aqui!</h1>
+        <p>Reserve seu evento de forma simples e segura.</p>
+    </section>
+
+    <div class="checkout">
+
+        <section class="card">
+            <h2>Dados da reserva</h2>
+            <p>Preencha seus dados para continuar.</p>
+
+            <form id="formPagamento">
+
+                <label for="nomeCliente">Nome completo</label>
+                <input type="text"
+                       id="nomeCliente"
+                       name="nomeCliente"
+                       placeholder="Digite seu nome"
+                       maxlength="150"
+                       autocomplete="name"
+                       required>
+
+                <label for="emailCliente">E-mail</label>
+                <input type="email"
+                       id="emailCliente"
+                       name="emailCliente"
+                       placeholder="voce@email.com"
+                       maxlength="150"
+                       autocomplete="email"
+                       required>
+
+                <button type="submit" id="btnPagamento">
+                    Ir para pagamento
+                </button>
+
+                <div id="mensagem" role="status"
+                     aria-live="polite"></div>
+
+            </form>
+
+            <p class="seguranca">
+                Pagamento processado pela Stripe.
+            </p>
+        </section>
+
+        <aside class="card resumo">
+            <h2>Resumo da reserva</h2>
+
+            <div class="ilustracao" aria-hidden="true">
+                🧸
+            </div>
+
+            <h3>Reserva de evento</h3>
+            <p>Garanta momentos especiais de diversão.</p>
+
+            <div class="total">
+                <span>Valor total</span>
+                <strong>R$ 100,00</strong>
+            </div>
+        </aside>
+
+    </div>
+
+    <div class="aviso">
+        Ambiente demonstrativo.
+        Nenhum pagamento real será realizado.
+    </div>
+
+</main>
+
+<footer>
+    PelúciaPay | Tecnologia e segurança
+</footer>
+
+</body>
+</html>
